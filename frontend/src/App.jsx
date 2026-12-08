@@ -1,4 +1,75 @@
+import { useEffect, useState } from 'react'
+
 import './App.css'
+
+function Projects() {
+  const [projects, setProjects] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    async function loadProjects() {
+      try {
+        const response = await fetch('/api/projects/')
+
+        if (!response.ok) {
+          throw new Error('The projects request failed.')
+        }
+
+        const data = await response.json()
+        setProjects(Array.isArray(data) ? data : data.results ?? [])
+      } catch {
+        setError('Could not load projects. Check that Django is running.')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadProjects()
+  }, [])
+
+  return (
+    <section className="work-section" id="projects">
+      <div className="work-heading">
+        <p className="eyebrow">Selected work</p>
+        <h2>Different tools. One engineer’s curiosity.</h2>
+        <p>Projects across software, electronics, and connected systems.</p>
+      </div>
+
+      {loading && <p>Loading projects...</p>}
+      {error && <p role="alert">{error}</p>}
+      {!loading && !error && projects.length === 0 && (
+        <p>No projects have been added yet.</p>
+      )}
+
+      {!loading && !error && projects.length > 0 && (
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <article
+              className={`project-card ${
+                project.category === 'hybrid' ? 'project-card-dark' : ''
+              }`}
+              key={project.id}
+            >
+              <p className="project-number">
+                {String(index + 1).padStart(2, '0')} /{' '}
+                {project.category.toUpperCase()}
+              </p>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+
+              <div className="project-tags">
+                {project.tech_stack.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
 
 function App() {
   return (
@@ -51,54 +122,7 @@ function App() {
           </aside>
         </section>
 
-        <section className="work-section" id="projects">
-  <div className="work-heading">
-    <p className="eyebrow">Selected work</p>
-    <h2>Different tools. One engineer’s curiosity.</h2>
-    <p>
-      Projects that show how I work across software, electronics, and connected
-      systems.
-    </p>
-  </div>
-
-  <div className="project-grid">
-    <article className="project-card">
-      <p className="project-number">01 / SOFTWARE</p>
-      <h3>Taskly</h3>
-      <p>
-        Contributed to a ClickUp-inspired task manager, including Django REST
-        APIs for authentication and task workflows.
-      </p>
-      <div className="project-tags">
-        <span>Python</span><span>Django REST</span><span>SQL</span>
-      </div>
-    </article>
-
-    <article className="project-card project-card-dark">
-      <p className="project-number">02 / EMBEDDED + AI</p>
-      <h3>Solar Monitoring</h3>
-      <p>
-        Built an ESP32 sensor pipeline for voltage and current readings, with
-        Python and an ANN model to analyze system efficiency.
-      </p>
-      <div className="project-tags">
-        <span>ESP32</span><span>Python</span><span>ANN</span>
-      </div>
-    </article>
-
-    <article className="project-card">
-      <p className="project-number">03 / WEB + API</p>
-      <h3>Weather Forecast</h3>
-      <p>
-        Connected a web interface to a weather API, processing live conditions
-        and forecasts from JSON data.
-      </p>
-      <div className="project-tags">
-        <span>HTML</span><span>CSS</span><span>REST API</span>
-      </div>
-    </article>
-  </div>
-</section>
+        <Projects />
 
 <section className="focus-section" id="focus">
   <p className="eyebrow">Where I can contribute</p>
