@@ -510,3 +510,32 @@
     gap: 24px;
   }
 }
+
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-button {
+  padding: 9px 16px;
+  border: 1px solid #123b4a44;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ocean);
+  cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+  border-color: var(--ocean);
+  background: var(--ocean);
+  color: white;
+}
+
+.filter-button:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
