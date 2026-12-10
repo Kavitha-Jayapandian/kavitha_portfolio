@@ -625,3 +625,51 @@
     padding: 22px;
   }
 }
+
+.education-section {
+  padding: 56px 0;
+  border-top: 1px solid #123b4a1c;
+}
+
+.education-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: var(--pale-aqua);
+}
+
+.education-label {
+  margin: 0 0 10px;
+  color: #138f89;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.education-card h2 {
+  margin: 0;
+  color: var(--ocean);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.education-card p:last-child {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.education-mark {
+  color: #138f8933;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 850;
+  letter-spacing: -0.08em;
+}
+
+@media (max-width: 520px) {
+  .education-card {
+    align-items: flex-start;
+    padding: 24px;
+  }
+}

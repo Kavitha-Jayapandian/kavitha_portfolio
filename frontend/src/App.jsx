@@ -192,6 +192,19 @@ function App() {
         <Projects />
         <Experience />
 
+        <section className="education-section" id="education">
+  <p className="eyebrow">Education</p>
+
+  <div className="education-card">
+    <div>
+      <p className="education-label">2022–2026</p>
+      <h2>B.E. Electrical and Electronics Engineering</h2>
+      <p>Anna University Regional Campus, Coimbatore</p>
+    </div>
+    <span className="education-mark" aria-hidden="true">EEE</span>
+  </div>
+</section>
+
         <section className="focus-section" id="focus">
           <p className="eyebrow">Where I can contribute</p>
           <h2>Two directions, connected by one engineering mindset.</h2>
