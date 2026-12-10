@@ -205,6 +205,34 @@ function App() {
   </div>
 </section>
 
+        <section className="recognition-section" id="recognition">
+  <div className="recognition-heading">
+    <p className="eyebrow">Recognition &amp; certifications</p>
+    <h2>Proof of effort, learning, and contribution.</h2>
+  </div>
+
+  <div className="recognition-grid">
+    <article className="recognition-card recognition-card-featured">
+      <p className="recognition-label">RECOGNITION / APR 2026</p>
+      <h3>Best Employee of the Month</h3>
+      <p className="recognition-organization">Motherson</p>
+      <p>
+        Recognized for dedication, performance, and contribution to team
+        objectives during training.
+      </p>
+    </article>
+
+    <article className="recognition-card">
+      <p className="recognition-label">CERTIFICATIONS</p>
+      <ul className="certification-list">
+        <li>Oracle Cloud Infrastructure (OCI)</li>
+        <li>Introduction to Internet of Things — NPTEL</li>
+        <li>Employment Soft Skills — RUSA</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
         <section className="focus-section" id="focus">
           <p className="eyebrow">Where I can contribute</p>
           <h2>Two directions, connected by one engineering mindset.</h2>

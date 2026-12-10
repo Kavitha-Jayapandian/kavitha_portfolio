@@ -673,3 +673,84 @@
     padding: 24px;
   }
 }
+
+.recognition-section {
+  padding: 60px 0;
+  border-top: 1px solid #123b4a1c;
+}
+
+.recognition-heading {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+
+.recognition-heading h2 {
+  margin: 0;
+  color: var(--ocean);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.recognition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.recognition-card {
+  padding: 28px;
+  border: 1px solid #123b4a1c;
+  border-radius: 20px;
+  background: #fffdf8;
+}
+
+.recognition-card-featured {
+  background: var(--ocean);
+  color: white;
+}
+
+.recognition-label {
+  margin: 0 0 22px;
+  color: #138f89;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.recognition-card-featured .recognition-label {
+  color: #8de2d9;
+}
+
+.recognition-card h3 {
+  margin: 0;
+  color: var(--ocean);
+  font-size: 1.5rem;
+}
+
+.recognition-card-featured h3 {
+  color: white;
+}
+
+.recognition-organization {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.recognition-card-featured .recognition-organization,
+.recognition-card-featured > p:last-child {
+  color: #d5e9e6;
+}
+
+.certification-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+@media (max-width: 700px) {
+  .recognition-grid {
+    grid-template-columns: 1fr;
+  }
+}
