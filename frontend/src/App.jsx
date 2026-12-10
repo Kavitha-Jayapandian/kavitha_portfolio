@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import Experience from './Experience'
+
+
 
 function Projects() {
   const [projects, setProjects] = useState([])
@@ -133,6 +136,7 @@ function App() {
           <a href="#focus">Focus</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
+          <a href="#experience">Experience</a>
         </nav>
       </header>
 
@@ -186,6 +190,7 @@ function App() {
         </section>
 
         <Projects />
+        <Experience />
 
         <section className="focus-section" id="focus">
           <p className="eyebrow">Where I can contribute</p>

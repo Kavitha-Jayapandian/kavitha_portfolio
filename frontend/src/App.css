@@ -539,3 +539,89 @@
   outline: 3px solid var(--turquoise);
   outline-offset: 3px;
 }
+
+.experience-section {
+  padding: 64px 0;
+  border-top: 1px solid #123b4a1c;
+}
+
+.experience-heading {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+
+.experience-heading h2 {
+  margin: 0;
+  color: var(--ocean);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.experience-list {
+  display: grid;
+  gap: 14px;
+}
+
+.experience-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 24px;
+  padding: 24px 28px;
+  border: 1px solid #123b4a1c;
+  border-left: 4px solid var(--turquoise);
+  border-radius: 18px;
+  background: #fffdf8;
+}
+
+.experience-card-industry {
+  border-left-color: #e8a44a;
+}
+
+.experience-period {
+  margin: 2px 0 0;
+  color: #138f89;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.experience-category {
+  margin: 0 0 8px;
+  color: #138f89;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.experience-content h3 {
+  margin: 0;
+  color: var(--ocean);
+  font-size: 1.35rem;
+}
+
+.experience-organization {
+  margin: 5px 0 14px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.experience-summary {
+  margin: 0 0 8px;
+  color: var(--ocean);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.experience-details {
+  margin: 0 0 16px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .experience-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px;
+  }
+}
