@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import Experience from './Experience'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
 
 function Projects() {
@@ -13,8 +14,7 @@ function Projects() {
   useEffect(() => {
     async function loadProjects() {
       try {
-        const response = await fetch('/api/projects/')
-
+        const response = await fetch(`${API_BASE_URL}/api/projects/`)
         if (!response.ok) {
           throw new Error('The projects request failed.')
         }

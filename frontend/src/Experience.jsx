@@ -8,7 +8,7 @@ function Experience() {
   useEffect(() => {
     async function loadExperiences() {
       try {
-        const response = await fetch('/api/experiences/')
+        const response = await fetch(`${API_BASE_URL}/api/experiences/`)
 
         if (!response.ok) {
           throw new Error('The experience request failed.')
