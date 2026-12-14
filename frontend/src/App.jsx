@@ -159,6 +159,9 @@ function App() {
               <a className="button button-secondary" href="#contact">
                 Get in touch
               </a>
+              <a className="button button-secondary" href="/resume.pdf" download>
+                Download my resume
+              </a>
             </div>
 
             <p className="skill-line">
