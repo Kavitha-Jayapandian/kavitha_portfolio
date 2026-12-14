@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Experience from './Experience'
+import Skills from './skills'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
@@ -137,6 +138,7 @@ function App() {
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
         </nav>
       </header>
 
@@ -194,6 +196,7 @@ function App() {
 
         <Projects />
         <Experience />
+        <Skills/>
 
         <section className="education-section" id="education">
   <p className="eyebrow">Education</p>
