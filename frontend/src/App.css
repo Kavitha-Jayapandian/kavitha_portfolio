@@ -42,6 +42,29 @@
   gap: 64px;
 }
 
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(32, 184, 176, 0.35);
+  border-radius: 999px;
+  background: #ddf3ef;
+  color: #123b4a;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.availability-badge span {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #20b8b0;
+  box-shadow: 0 0 0 4px rgba(32, 184, 176, 0.16);
+}
+
 .eyebrow {
   margin: 0 0 18px;
   color: #138f89;

@@ -146,6 +146,10 @@ function App() {
         <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow">Electrical engineering × software</p>
+            <p className="availability-badge">
+              <span aria-hidden="true"></span>
+              Open to software &amp; embedded opportunities
+              </p>
             <h1>Turning real-world signals into useful software.</h1>
 
             <p className="hero-text">
