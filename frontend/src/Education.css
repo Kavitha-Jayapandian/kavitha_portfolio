@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Education section
+ 
+   - The dark surface and the light text are defined together on .edu-section,
+     so the text can never end up light-on-light.
+   - Every class uses the unique "edu-" prefix, so no rule in App.css (or any
+     other stylesheet) can collide with it, so no override hacks are needed.
+   ========================================================================== */
+ 
+.edu-section {
+  --edu-bg-start: #0b2a35;
+  --edu-bg-end: var(--ocean, #123b4a);
+  --edu-white: #ffffff;
+  --edu-soft: #dbe9e9;   /* supporting text */
+  --edu-muted: #d3e5e6;  /* small labels */
+  --edu-accent: #8de2d9; /* teal accent */
+ 
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 40px;
+  margin: 0 0 clamp(36px, 5vw, 56px);
+  padding: clamp(22px, 3.2vw, 34px) clamp(22px, 4vw, 40px);
+  border: 1px solid rgba(141, 226, 217, 0.2);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      90% 150% at 100% 0%,
+      rgba(32, 184, 176, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(135deg, var(--edu-bg-start), var(--edu-bg-end));
+  box-shadow: 0 18px 44px rgba(18, 59, 74, 0.2);
+  color: var(--edu-white);
+}
+ 
+.edu-section,
+.edu-section *,
+.edu-section *::before,
+.edu-section *::after {
+  box-sizing: border-box;
+}
+ 
+/* ---- Left: college details ---------------------------------------------- */
+ 
+.edu-details {
+  min-width: 0;
+}
+ 
+.edu-heading {
+  margin: 0 0 12px;
+  color: var(--edu-accent);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+ 
+.edu-college {
+  margin: 0 0 8px;
+  color: var(--edu-white);
+  font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+ 
+.edu-degree {
+  margin: 0 0 16px;
+  color: var(--edu-soft);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+ 
+.edu-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(141, 226, 217, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--edu-white);
+  font-size: 0.88rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+ 
+.edu-duration-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--edu-accent);
+}
+ 
+/* ---- Right: CGPA --------------------------------------------------------- */
+ 
+.edu-score {
+  min-width: 190px;
+  padding: 16px 22px 20px;
+  border: 1px solid rgba(141, 226, 217, 0.3);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+ 
+.edu-score-label {
+  margin: 0 0 8px;
+  color: var(--edu-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+ 
+.edu-score-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--edu-white);
+  line-height: 1;
+}
+ 
+.edu-score-value strong {
+  font-size: 2.6rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+ 
+.edu-score-value span {
+  color: var(--edu-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+ 
+.edu-meter {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+ 
+.edu-meter-fill {
+  display: block;
+  width: 78.4%; /* 7.84 / 10 - update this if your CGPA changes */
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #20b8b0, #8de2d9);
+}
+ 
+/* ---- Tablet / mobile ----------------------------------------------------- */
+ 
+@media (max-width: 760px) {
+  .edu-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+ 
+  .edu-score {
+    min-width: 0;
+    width: 100%;
+  }
+}
+ 
+@media (max-width: 420px) {
+  .edu-section {
+    border-radius: 20px;
+  }
+ 
+  .edu-score-value strong {
+    font-size: 2.3rem;
+  }
+}
+ 
